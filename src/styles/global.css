@@ -56,4 +56,46 @@ button,
 .primary-btn {
   background: linear-gradient(135deg, #0066ff, #00baff) !important;
   color: white !important;
+}/* FORCE UNBELIEVER DARK BLUE THEME */
+
+html,
+body,
+main,
+.hero,
+.page-content,
+.search-page,
+.section,
+.project-grid,
+.site-footer {
+  background-color: #050b18 !important;
+  color: #f1f5ff !important;
+}
+
+.hero h1,
+h1,
+h2,
+h3 {
+  color: #ffffff !important;
+}
+
+.hero p,
+p,
+.section-heading,
+.prose {
+  color: #c7d5ea !important;
+}
+
+.topic-box,
+.project-card,
+article {
+  background: #0b1630 !important;
+  color: #f1f5ff !important;
+  border: 1px solid #17345f !important;
+}
+
+.primary-btn,
+button {
+  background: linear-gradient(135deg, #0066ff, #00baff) !important;
+  color: #ffffff !important;
+  border: none !important;
 }
