@@ -9,3 +9,51 @@
 .prose{max-width:760px}.page-content{padding-top:80px;padding-bottom:40px}.prose h1{font:800 clamp(2.6rem,6vw,4.6rem)/1.08 Manrope,sans-serif;letter-spacing:-.06em}.prose h2{font:700 1.8rem Manrope,sans-serif;letter-spacing:-.04em;margin-top:2.5rem}.prose p,.prose li{color:#4d554c;font-size:1.06rem}.prose a:not(.button){color:var(--accent);text-decoration:underline;text-underline-offset:3px}.article{padding-top:55px;padding-bottom:35px}.article h1{margin:.3rem 0 1rem}.lead{font-size:1.25rem!important;color:var(--muted)!important}.back-link{display:inline-block;margin-bottom:2rem;color:var(--accent)}.article-cover{width:100%;max-height:440px;object-fit:cover;border-radius:16px;margin:1rem 0 2rem}.blog-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:3rem;padding-bottom:40px}.topic-box{border:1px solid var(--line);border-radius:14px;padding:1.2rem;height:max-content}.topic-box h2{font-size:1.2rem}
 .search-page{padding:85px 0;min-height:55vh}.search-page h1{font-size:clamp(2.7rem,6vw,4.5rem);margin-bottom:2rem}.search-label{display:block;font-weight:600;margin-bottom:.5rem}.search-input{width:100%;max-width:720px;padding:1rem 1.1rem;border:1px solid #cfd5cb;border-radius:10px;background:white;font:inherit;font-size:1.05rem;outline-color:var(--accent)}.search-status{color:var(--muted);margin:1.2rem 0}.search-results{max-width:720px}.search-result{display:block;padding:1rem 0;border-bottom:1px solid var(--line)}.search-result strong{display:block;font:700 1.2rem Manrope,sans-serif}.search-result p{color:var(--muted);margin:.2rem 0}
 @media(max-width:760px){.header-inner{min-height:68px}.menu-toggle{display:block}.primary-nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:1rem 24px}.primary-nav.is-open{display:block}.primary-nav>.menu-level,.primary-nav>.search-nav{display:block}.primary-nav .menu-level{padding-left:1rem}.primary-nav li{padding:.5rem 0}.submenu{display:none;position:static;box-shadow:none;border:0;padding:.3rem 0 .3rem 1rem;background:transparent}.submenu .submenu{left:auto}.submenu-open>.submenu{display:block}.card-grid{grid-template-columns:1fr}.hero{padding:78px 0}.hero h1{font-size:3.1rem}.section-heading{align-items:start;flex-direction:column;gap:.6rem}.post-row{grid-template-columns:1fr 20px;gap:.3rem}.post-row time{grid-column:1/-1}.post-row>span:nth-child(2){grid-column:1}.post-row>span:last-child{grid-column:2;grid-row:2}.footer-inner{flex-direction:column}.blog-layout{grid-template-columns:1fr;gap:1.5rem}.page-intro{padding-top:60px}}
+/* UNBELIEVER BLUE BRAND THEME */
+
+:root {
+  --paper: #050b18;
+  --ink: #f1f5ff;
+  --muted: #a5b4cc;
+  --line: #17345f;
+  --accent: #00baff;
+  --accent-strong: #087cff;
+  --card: #0b1630;
+}
+
+body {
+  background: #050b18 !important;
+  color: #f1f5ff !important;
+}
+
+.site-header {
+  background: rgba(3, 10, 25, 0.96) !important;
+  border-bottom: 1px solid #087cff !important;
+}
+
+.site-header a,
+nav a {
+  color: #eaf5ff !important;
+}
+
+h1, h2, h3 {
+  color: #f5f9ff !important;
+}
+
+a {
+  color: #00baff;
+}
+
+.project-card,
+.topic-box,
+.search-label,
+article {
+  background: #0b1630 !important;
+  border-color: #17345f !important;
+}
+
+button,
+.primary-btn {
+  background: linear-gradient(135deg, #0066ff, #00baff) !important;
+  color: white !important;
+}
