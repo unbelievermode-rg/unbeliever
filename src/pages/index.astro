@@ -7,118 +7,205 @@ import { getCollection } from 'astro:content';
 const allPosts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
-const projects = (await getCollection('projects', ({ data }) => !data.draft && data.featured));
+const projects = await getCollection('projects', ({ data }) => !data.draft);
 
-const posts = allPosts.slice(0, 6);
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const base = import.meta.env.BASE_URL;
+const topics = [...new Set(allPosts.flatMap(post => post.data.tags || []))];
 ---
 
 <BaseLayout title="Unbeliever — Logic & Discussion">
 
-<div class="research-home">
+<div class="unbeliever-home">
 
-  <section class="research-hero">
-    <p class="eyebrow">రహస్యాల పరిశీలన · LOGIC & DISCUSSION</p>
-    <h1>Unbeliever<span>.</span></h1>
+  <header class="hero">
+    <div class="hero-content">
 
-    <p class="intro">
-      {site.description}
-    </p>
+      <div class="brand">
+        <img src={`${base}images/unbeliever-logo.png`} alt="Unbeliever Logic & Discussion Logo" />
+      </div>
 
-    <div class="hero-actions">
-      <a class="primary-button" href={`${base}/blog/`}>Explore Research ↗</a>
-      <a class="secondary-button" href={`${base}/about/`}>About Unbeliever</a>
+      <p class="eyebrow" data-en="LOGIC · EVIDENCE · CRITICAL THINKING"
+         data-te="తర్కం · ఆధారాలు · విమర్శనాత్మక ఆలోచన">
+        తర్కం · ఆధారాలు · విమర్శనాత్మక ఆలోచన
+      </p>
+
+      <h1>UNBELIEVER<span>.</span></h1>
+
+      <h2 data-en="Question Everything. Examine the Evidence."
+          data-te="ప్రతిదాన్ని ప్రశ్నించండి. ఆధారాలను పరిశీలించండి.">
+        ప్రతిదాన్ని ప్రశ్నించండి. ఆధారాలను పరిశీలించండి.
+      </h2>
+
+      <p class="hero-description" data-en={site.description} data-te={site.description}>
+        {site.description}
+      </p>
+
+      <div class="hero-actions">
+        <a href={`${base}blog/`} class="button primary"
+           data-en="Explore Research ↗" data-te="పరిశోధన చూడండి ↗">
+          పరిశోధన చూడండి ↗
+        </a>
+
+        <a href={`${base}about/`} class="button secondary"
+           data-en="About Unbeliever" data-te="Unbeliever గురించి">
+          Unbeliever గురించి
+        </a>
+      </div>
+
+      <div class="language-control">
+        <button id="lang-te" class="active">తెలుగు</button>
+        <button id="lang-en">English</button>
+      </div>
     </div>
-  </section>
+  </header>
 
-  <section class="stats" aria-label="Website statistics">
-    <div class="stat-card">
+  <section class="stats">
+    <article class="stat">
       <strong>{allPosts.length}</strong>
-      <span>Published articles</span>
-    </div>
+      <span data-en="Research Articles" data-te="పరిశోధన వ్యాసాలు">పరిశోధన వ్యాసాలు</span>
+    </article>
 
-    <div class="stat-card">
+    <article class="stat">
+      <strong>{topics.length}</strong>
+      <span data-en="Research Topics" data-te="పరిశోధన అంశాలు">పరిశోధన అంశాలు</span>
+    </article>
+
+    <article class="stat">
       <strong>{projects.length}</strong>
-      <span>Research projects</span>
-    </div>
+      <span data-en="Projects" data-te="ప్రాజెక్టులు">ప్రాజెక్టులు</span>
+    </article>
 
-    <div class="stat-card">
-      <strong>OT · NT</strong>
-      <span>Biblical analysis</span>
-    </div>
-
-    <div class="stat-card">
-      <strong>తెలుగు</strong>
-      <span>Research & discussion</span>
-    </div>
+    <article class="stat">
+      <strong>OT + NT</strong>
+      <span data-en="Biblical Analysis" data-te="బైబిల్ విశ్లేషణ">బైబిల్ విశ్లేషణ</span>
+    </article>
   </section>
 
-  <section class="research-search">
-    <p class="eyebrow">RESEARCH LIBRARY</p>
-    <h2>Search ideas, not beliefs.</h2>
-    <p>Explore biblical criticism, contradictions, prophecy and Christian apologetics.</p>
-
-    <input
-      id="research-search"
-      type="search"
-      placeholder="Search articles, topics, Bible references..."
-      aria-label="Search research articles"
-    />
-
-    <div class="topic-links">
-      <a href={`${base}/blog/`}>Bible Criticism</a>
-      <a href={`${base}/blog/`}>Prophecy</a>
-      <a href={`${base}/blog/`}>Contradictions</a>
-      <a href={`${base}/blog/`}>Christianity</a>
-      <a href={`${base}/blog/`}>Satire</a>
-    </div>
-  </section>
-
-  <section class="library-section">
+  <section class="library">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">LATEST INVESTIGATIONS</p>
-        <h2>Research library</h2>
+        <span class="eyebrow">RESEARCH LIBRARY</span>
+        <h2 data-en="Explore the Evidence" data-te="ఆధారాలను పరిశీలించండి">
+          ఆధారాలను పరిశీలించండి
+        </h2>
+        <p data-en="Search articles, subjects, references and research."
+           data-te="వ్యాసాలు, అంశాలు, వచనాలు మరియు పరిశోధనలను వెతకండి.">
+          వ్యాసాలు, అంశాలు, వచనాలు మరియు పరిశోధనలను వెతకండి.
+        </p>
       </div>
-      <a href={`${base}/blog/`}>All articles ↗</a>
+    </div>
+
+    <input id="research-search"
+      type="search"
+      placeholder="Search in English or Telugu..."
+      aria-label="Search research library"/>
+
+    <div class="topic-filters">
+      <button class="topic active" data-topic="all"
+        data-en="All Topics" data-te="అన్ని అంశాలు">అన్ని అంశాలు</button>
+
+      {topics.map(topic => (
+        <button class="topic" data-topic={topic}>{topic}</button>
+      ))}
     </div>
 
     <div class="article-grid" id="article-grid">
-      {posts.map((post, index) => (
-        <a
-          class="article-card"
-          href={`${base}/blog/${post.id}/`}
-          data-search={`${post.data.title} ${post.data.description} ${post.data.tags?.join(' ') || ''}`.toLowerCase()}
-        >
-          <span class="article-number">RESEARCH / {String(index + 1).padStart(2, '0')}</span>
+      {allPosts.map((post, index) => (
+        <a class="article-card"
+          href={`${base}blog/${post.id}/`}
+          data-tags={(post.data.tags || []).join('|').toLowerCase()}
+          data-search={`${post.data.title} ${post.data.description} ${(post.data.tags || []).join(' ')}`.toLowerCase()}>
+
+          <span class="article-number">
+            RESEARCH / {String(index + 1).padStart(3, '0')}
+          </span>
 
           <h3>{post.data.title}</h3>
 
           <p>{post.data.description}</p>
 
-          <span class="read-link">Read investigation ↗</span>
+          <div class="tags">
+            {(post.data.tags || []).slice(0, 3).map(tag => (
+              <span>{tag}</span>
+            ))}
+          </div>
+
+          <span class="read-link"
+            data-en="Read Investigation →"
+            data-te="పరిశోధన చదవండి →">
+            పరిశోధన చదవండి →
+          </span>
         </a>
       ))}
     </div>
 
-    <p id="no-results" hidden>No matching articles found.</p>
+    <p id="no-results" hidden>
+      No matching research found.
+    </p>
   </section>
 
-  <section class="library-section">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">MORE TO EXPLORE</p>
-        <h2>Research & projects</h2>
-      </div>
-      <a href={`${base}/portfolio/`}>View projects ↗</a>
-    </div>
+  <section class="topic-section">
+    <span class="eyebrow">EXPLORE SUBJECTS</span>
+    <h2 data-en="Research Categories" data-te="పరిశోధన విభాగాలు">
+      పరిశోధన విభాగాలు
+    </h2>
 
+    <div class="category-grid">
+      <button data-filter="prophecy">
+        <span>01</span>
+        <h3>Prophecy</h3>
+        <p>ప్రవచనాల పరిశీలన</p>
+      </button>
+
+      <button data-filter="contradiction">
+        <span>02</span>
+        <h3>Contradictions</h3>
+        <p>బైబిల్ వైరుధ్యాలు</p>
+      </button>
+
+      <button data-filter="historical">
+        <span>03</span>
+        <h3>History</h3>
+        <p>చారిత్రక పరిశీలన</p>
+      </button>
+
+      <button data-filter="jesus">
+        <span>04</span>
+        <h3>Jesus Studies</h3>
+        <p>యేసు సంబంధిత పరిశోధన</p>
+      </button>
+
+      <button data-filter="mythology">
+        <span>05</span>
+        <h3>Mythology</h3>
+        <p>పురాణాల తులనాత్మక అధ్యయనం</p>
+      </button>
+
+      <button data-filter="apologetics">
+        <span>06</span>
+        <h3>Apologetics</h3>
+        <p>క్రైస్తవ వాదనల విశ్లేషణ</p>
+      </button>
+    </div>
+  </section>
+
+  <section class="project-section">
     <div class="project-panel">
       <div>
-        <h3>Question everything. Examine the evidence.</h3>
-        <p>Explore arguments, biblical texts, historical claims and critical perspectives.</p>
+        <span class="eyebrow">INDEPENDENT RESEARCH</span>
+        <h2 data-en="Think. Question. Investigate."
+            data-te="ఆలోచించండి. ప్రశ్నించండి. పరిశోధించండి.">
+          ఆలోచించండి. ప్రశ్నించండి. పరిశోధించండి.
+        </h2>
+        <p data-en="Explore arguments, historical claims and critical perspectives."
+           data-te="వాదనలు, చారిత్రక అంశాలు మరియు విమర్శనాత్మక దృక్కోణాలను పరిశీలించండి.">
+          వాదనలు, చారిత్రక అంశాలు మరియు విమర్శనాత్మక దృక్కోణాలను పరిశీలించండి.
+        </p>
       </div>
-      <a class="primary-button" href={`${base}/portfolio/`}>Explore projects ↗</a>
+
+      <a class="button primary" href={`${base}portfolio/`}>
+        Explore Projects ↗
+      </a>
     </div>
   </section>
 
@@ -127,278 +214,352 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <script>
   const search = document.querySelector('#research-search');
   const cards = [...document.querySelectorAll('.article-card')];
+  const topicButtons = [...document.querySelectorAll('.topic')];
   const noResults = document.querySelector('#no-results');
 
-  search?.addEventListener('input', () => {
+  let activeTopic = 'all';
+
+  function filterArticles() {
     const query = search.value.toLowerCase().trim();
     let visible = 0;
 
-    cards.forEach((card) => {
-      const matches = card.dataset.search.includes(query);
-      card.hidden = !matches;
-      if (matches) visible++;
+    cards.forEach(card => {
+      const text = card.dataset.search.toLowerCase();
+      const tags = card.dataset.tags;
+
+      const matchesSearch = text.includes(query);
+      const matchesTopic =
+        activeTopic === 'all' || tags.includes(activeTopic);
+
+      card.hidden = !(matchesSearch && matchesTopic);
+
+      if (!card.hidden) visible++;
     });
 
     noResults.hidden = visible !== 0;
+  }
+
+  search.addEventListener('input', filterArticles);
+
+  topicButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      activeTopic = button.dataset.topic;
+
+      topicButtons.forEach(b => b.classList.remove('active'));
+      button.classList.add('active');
+
+      filterArticles();
+    });
   });
+
+  document.querySelectorAll('[data-filter]').forEach(button => {
+    button.addEventListener('click', () => {
+      search.value = button.dataset.filter;
+      activeTopic = 'all';
+      topicButtons.forEach(b => b.classList.remove('active'));
+      topicButtons[0].classList.add('active');
+      filterArticles();
+      document.querySelector('.library').scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  const langButtons = [
+    document.querySelector('#lang-te'),
+    document.querySelector('#lang-en')
+  ];
+
+  function setLanguage(language) {
+    document.querySelectorAll('[data-en][data-te]').forEach(element => {
+      element.textContent = element.dataset[language];
+    });
+
+    langButtons.forEach(button => button.classList.remove('active'));
+
+    document.querySelector(language === 'te' ? '#lang-te' : '#lang-en')
+      .classList.add('active');
+  }
+
+  document.querySelector('#lang-te').addEventListener('click', () => setLanguage('te'));
+  document.querySelector('#lang-en').addEventListener('click', () => setLanguage('en'));
 </script>
 
 <style>
-  .research-home {
-    --paper: #f5f1e5;
-    --card: #fffdf8;
-    --ink: #28251f;
-    --muted: #777064;
-    --accent: #8d5e18;
-    --line: #e3dac8;
+.unbeliever-home {
+  --bg:#050b18;
+  --panel:#0c1629;
+  --text:#f1f5ff;
+  --muted:#a5b4cc;
+  --blue:#087cff;
+  --cyan:#00d5ff;
+  background:var(--bg);
+  color:var(--text);
+  padding:30px 24px 90px;
+}
 
-    background: var(--paper);
-    color: var(--ink);
-    padding: 30px 24px 80px;
-    min-height: 100vh;
-  }
+.unbeliever-home * { box-sizing:border-box; }
 
-  .research-hero,
-  .stats,
-  .research-search,
-  .library-section {
-    max-width: 1000px;
-    margin-inline: auto;
-  }
+.hero,.stats,.library,.topic-section,.project-section {
+  max-width:1120px;
+  margin:0 auto;
+}
 
-  .research-hero {
-    padding: 65px 0 35px;
-  }
+.hero {
+  min-height:530px;
+  display:flex;
+  align-items:center;
+  padding:65px 0;
+}
 
-  .eyebrow {
-    color: #8a633b;
-    font-size: .78rem;
-    font-weight: 700;
-    letter-spacing: .12em;
-  }
+.hero-content { max-width:850px; }
 
-  .research-hero h1 {
-    font-family: Georgia, serif;
-    font-size: clamp(3rem, 8vw, 5.5rem);
-    letter-spacing: -.055em;
-    margin: 12px 0;
-  }
+.brand img {
+  width:125px;
+  height:125px;
+  object-fit:contain;
+  border-radius:50%;
+  margin-bottom:25px;
+}
 
-  .research-hero h1 span {
-    color: var(--accent);
-  }
+.eyebrow {
+  color:#54bfff;
+  font-size:.76rem;
+  font-weight:800;
+  letter-spacing:.14em;
+}
 
-  .intro {
-    max-width: 700px;
-    color: var(--muted);
-    font-size: 1.2rem;
-    line-height: 1.8;
-  }
+.hero h1 {
+  font-size:clamp(3.5rem,9vw,7rem);
+  letter-spacing:-.06em;
+  margin:10px 0;
+  line-height:1;
+}
 
-  .hero-actions {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-top: 25px;
-  }
+.hero h1 span { color:var(--blue); }
 
-  .primary-button,
-  .secondary-button {
-    display: inline-block;
-    padding: 13px 20px;
-    border-radius: 30px;
-    text-decoration: none;
-    font-weight: 600;
-  }
+.hero h2 {
+  font-size:clamp(1.3rem,3vw,2rem);
+}
 
-  .primary-button {
-    background: #865b19;
-    color: white;
-  }
+.hero-description {
+  color:var(--muted);
+  line-height:1.8;
+  max-width:700px;
+}
 
-  .secondary-button {
-    border: 1px solid var(--line);
-    color: var(--ink);
-  }
+.hero-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin:30px 0;
+}
 
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-    margin-bottom: 70px;
-  }
+.button {
+  padding:14px 22px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:700;
+}
 
-  .stat-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 25px;
-    box-shadow: 0 3px 10px #45391a0a;
-  }
+.primary {
+  color:white;
+  background:linear-gradient(120deg,#087cff,#00bfff);
+}
 
-  .stat-card strong {
-    display: block;
-    font-family: Georgia, serif;
-    font-size: 2rem;
-    color: var(--accent);
-  }
+.secondary {
+  border:1px solid #263b5a;
+  color:var(--text);
+}
 
-  .stat-card span {
-    color: var(--muted);
-  }
+.language-control {
+  display:flex;
+  gap:8px;
+}
 
-  .research-search {
-    margin-bottom: 65px;
-  }
+.language-control button {
+  background:#111f35;
+  color:white;
+  border:1px solid #243852;
+  padding:8px 14px;
+  border-radius:8px;
+  cursor:pointer;
+}
 
-  .research-search h2,
-  .section-heading h2 {
-    font-family: Georgia, serif;
-    font-size: 2rem;
-  }
+.language-control button.active {
+  background:#087cff;
+}
 
-  .research-search > p:not(.eyebrow) {
-    color: var(--muted);
-  }
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-bottom:90px;
+}
 
-  #research-search {
-    width: 100%;
-    box-sizing: border-box;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 13px;
-    padding: 17px;
-    font-size: 1rem;
-    margin: 15px 0;
-  }
+.stat {
+  padding:25px;
+  background:var(--panel);
+  border:1px solid #172943;
+  border-radius:15px;
+}
 
-  .topic-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
+.stat strong {
+  display:block;
+  font-size:2rem;
+  color:#48baff;
+}
 
-  .topic-links a {
-    text-decoration: none;
-    color: var(--ink);
-    border: 1px solid var(--line);
-    border-radius: 30px;
-    padding: 9px 15px;
-    background: var(--card);
-  }
+.stat span { color:var(--muted); }
 
-  .library-section {
-    margin-bottom: 65px;
-  }
+.library,.topic-section,.project-section {
+  margin-bottom:85px;
+}
 
-  .section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 20px;
-  }
+.section-heading h2,.topic-section h2 {
+  font-size:2.4rem;
+}
 
-  .section-heading a {
-    color: var(--accent);
-  }
+.section-heading p { color:var(--muted); }
 
-  .article-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-  }
+#research-search {
+  width:100%;
+  padding:18px;
+  background:#0d192c;
+  border:1px solid #263a56;
+  border-radius:12px;
+  color:white;
+  font-size:1rem;
+  margin:25px 0;
+}
 
-  .article-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 25px;
-    text-decoration: none;
-    color: var(--ink);
-    display: flex;
-    flex-direction: column;
-    min-height: 210px;
-    transition: transform .2s, box-shadow .2s;
-  }
+.topic-filters {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-bottom:25px;
+}
 
-  .article-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 25px #45391a12;
-  }
+.topic {
+  border:1px solid #253955;
+  color:#dce9ff;
+  background:#101d31;
+  padding:10px 15px;
+  border-radius:30px;
+  cursor:pointer;
+}
 
-  .article-number {
-    color: #8b714d;
-    font-size: .72rem;
-    letter-spacing: .08em;
-  }
+.topic.active {
+  background:#087cff;
+  border-color:#087cff;
+}
 
-  .article-card h3 {
-    font-family: Georgia, serif;
-    font-size: 1.35rem;
-  }
+.article-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
 
-  .article-card p {
-    color: var(--muted);
-    line-height: 1.65;
-  }
+.article-card {
+  display:flex;
+  flex-direction:column;
+  padding:25px;
+  min-height:290px;
+  background:var(--panel);
+  border:1px solid #1a2c45;
+  border-radius:17px;
+  color:var(--text);
+  text-decoration:none;
+  transition:.2s;
+}
 
-  .read-link {
-    color: var(--accent);
-    margin-top: auto;
-    padding-top: 15px;
-    font-weight: 600;
-  }
+.article-card:hover {
+  transform:translateY(-5px);
+  border-color:#087cff;
+  box-shadow:0 10px 35px #007bff18;
+}
 
-  .project-panel {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-  }
+.article-number {
+  color:#48baff;
+  font-size:.75rem;
+  letter-spacing:.1em;
+}
 
-  .project-panel p {
-    color: var(--muted);
-  }
+.article-card h3 { font-size:1.35rem; }
 
-  [hidden] {
-    display: none !important;
-  }
+.article-card p {
+  color:var(--muted);
+  line-height:1.7;
+}
 
-  @media (max-width: 750px) {
-    .research-home {
-      padding: 20px 18px 50px;
-    }
+.tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
 
-    .research-hero {
-      padding-top: 35px;
-    }
+.tags span {
+  font-size:.75rem;
+  background:#14263d;
+  padding:5px 9px;
+  border-radius:5px;
+  color:#8bcfff;
+}
 
-    .stats {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 50px;
-    }
+.read-link {
+  margin-top:auto;
+  padding-top:20px;
+  color:#49baff;
+  font-weight:700;
+}
 
-    .stat-card {
-      padding: 20px;
-    }
+.category-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
 
-    .article-grid {
-      grid-template-columns: 1fr;
-    }
+.category-grid button {
+  text-align:left;
+  padding:25px;
+  background:var(--panel);
+  border:1px solid #1a2c45;
+  color:white;
+  border-radius:15px;
+  cursor:pointer;
+}
 
-    .project-panel {
-      flex-direction: column;
-      align-items: flex-start;
-    }
+.category-grid button:hover {
+  border-color:#087cff;
+}
 
-    .section-heading {
-      align-items: flex-start;
-    }
-  }
+.category-grid span { color:#48baff; }
+
+.category-grid p { color:var(--muted); }
+
+.project-panel {
+  padding:35px;
+  border:1px solid #1d3554;
+  border-radius:20px;
+  background:linear-gradient(120deg,#0d1b30,#071225);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+}
+
+.project-panel p { color:var(--muted); }
+
+[hidden] { display:none!important; }
+
+@media(max-width:800px) {
+  .stats { grid-template-columns:repeat(2,1fr); }
+  .article-grid,.category-grid { grid-template-columns:1fr; }
+  .project-panel { flex-direction:column; align-items:flex-start; }
+  .hero { padding:35px 0; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * { transition:none!important; }
+}
 </style>
+
+</BaseLayout>
