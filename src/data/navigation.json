@@ -1,54 +1,10 @@
 {
   "items": [
-    {
-      "label": "Home",
-      "url": "/"
-    },
-    {
-      "label": "About",
-      "url": "/about/"
-    },
-    {
-      "label": "BIble stories",
-      "url": "/portfolio/",
-      "children": [
-        {
-          "label": "Selected work",
-          "url": "/portfolio/",
-          "children": [
-            {
-              "label": "Test",
-              "url": "/Test/"
-            }
-          ]
-        },
-        {
-          "label": "Experiments",
-          "url": "/experiments/"
-        }
-      ]
-    },
-    {
-      "label": "బైబిల్ అనీతి కథలు",
-      "url": "/blog/",
-      "children": [
-        {
-          "label": "All articles",
-          "url": "/blog/"
-        },
-        {
-          "label": "Topics",
-          "url": "/blog/#topics"
-        }
-      ]
-    },
-    {
-      "label": "Contact",
-      "url": "/contact/"
-    },
-    {
-      "label": "Test",
-      "url": "/Test/"
-    }
+    {"label":"Home","url":"/"},
+    {"label":"Research Library","url":"/research/"},
+    {"label":"About","url":"/about/"},
+    {"label":"Bible stories","url":"/portfolio/"},
+    {"label":"Articles","url":"/blog/"},
+    {"label":"Contact","url":"/contact/"}
   ]
 }
