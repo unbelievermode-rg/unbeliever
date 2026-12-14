@@ -3,18 +3,16 @@ title: About
 description: A little more about me.
 order: 1
 draft: false
-tags:
-  - Alex
 ---
 
-# Hello, I'm Unbeliever.
+### నా గురించి – Unbeliever
 
-I'm a designer and developer who enjoys turning complex ideas into clear, useful digital experiences.
+- 15 సంవత్సరాల పాటు క్రైస్తవ విశ్వాసిగా జీవించిన మాజీ క్రైస్తవుడిని.
+- బైబిల్‌పై స్వతంత్ర అధ్యయనం, పరిశోధన ద్వారా నా విశ్వాసాన్ని ప్రశ్నించడం ప్రారంభించాను.
+- బైబిల్‌ను లోతుగా పరిశీలించిన తర్వాత క్రైస్తవ విశ్వాసం నుంచి బయటకు వచ్చాను.
+- బైబిల్ ప్రవచనాలు, వైరుధ్యాలు, చారిత్రక అంశాలు, మతపరమైన సిద్ధాంతాలపై పరిశోధన చేస్తాను.
+- యేసు మెస్సీయా అనే వాదనను బైబిల్ ఆధారాలతో విమర్శనాత్మకంగా విశ్లేషిస్తాను.
+- తర్కం, ఆధారాలు, స్వేచ్ఛా ఆలోచన, హేతుబద్ధమైన చర్చను ప్రోత్సహిస్తాను.
+- నా YouTube ఛానల్ **Unbeliever** ద్వారా తెలుగు ప్రేక్షకులకు బైబిల్‌పై విమర్శనాత్మక పరిశీలనను అందిస్తాను.
 
-This page is managed in Sveltia CMS. Replace this introduction with your own story, experience, values, and the kind of work you love doing.
-
-## What I do
-
-- Product and interface design
-- Front-end development
-- Design systems and content strategy
+**ప్రశ్నించండి. పరిశీలించండి. ఆధారాలతో ఆలోచించండి.**
