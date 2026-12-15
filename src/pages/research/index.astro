@@ -1,46 +1,251 @@
+
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 const groups = [
- {title:'Bible Contradictions',slug:'contradictions',description:'Numbers, names, chronology, Gospel narratives, Judas, tomb accounts, resurrection and ascension differences.',topics:['50 documented contradiction entries','Genealogy comparison: Matthew and Luke','Resurrection narratives comparison']},
- {title:'Messianic Prophecies',slug:'prophecies',description:'Investigate Old Testament passages used in claims about Jesus, their original context, translation and New Testament application.',topics:['Isaiah 7:14 — almah / parthenos','Hosea 11:1 and Matthew 2:15','Micah 5:2','Isaiah 53 — servant identity','Psalm 22 and Psalm 16','Zechariah 9:9; Matthew 27:9','Daniel 9 — source file noted as incomplete']},
- {title:'Jesus & the Jewish Messiah',slug:'messiah',description:'Compare messianic expectations and claims with Tanakh passages, historical context and interpretive approaches.',topics:['Messianic tasks and expectations','Second Coming claims in Tanakh','Jesus’ fulfillment claims and counter-readings']},
- {title:'Trinity & Christology',slug:'trinity',description:'Explore Father–Son language, divine titles, agency, subordination and the historical development of Trinitarian doctrine.',topics:['“Sent by God” passages','Mark 12:29–34 and the Shema','John’s “I am” statements and context','Council of Nicaea (325 CE)']},
- {title:'Law, Paul & Salvation',slug:'law-paul',description:'Compare Torah, Jesus’ teachings, Paul, faith, works, circumcision and covenant interpretations.',topics:['Faith and works','Matthew and Pauline letters','Torah continuity and discontinuity','Jesus, Paul and James']},
- {title:'Biblical Morality',slug:'morality',description:'Contextual examination of ethical passages involving violence, punishment, family, sex, women and religious intolerance.',topics:['Divine punishments','Women and gender roles','War and collective punishment','Sexual ethics and difficult texts']},
- {title:'Slavery & Human Rights',slug:'slavery',description:'Examine biblical laws and New Testament instructions concerning slavery, with distinctions and counterarguments.',topics:['Exodus 21','Leviticus 25:44–46','Numbers 31:18','Ephesians 6:5; 1 Timothy 6:1','Indentured-servitude arguments']},
- {title:'Women in the Bible',slug:'women',description:'Study laws, narratives and apostolic instructions affecting women, with historical and textual context.',topics:['Women’s status and legal treatment','1 Corinthians 14:34–35','Difficult narrative passages','Interpretive counterarguments']},
- {title:'Ancient Mythology Comparisons',slug:'mythology',description:'Compare biblical narratives with Ancient Near Eastern, Egyptian and Greco-Roman traditions without treating similarity alone as proof of borrowing.',topics:['Genesis and Enuma Elish','Flood traditions: Gilgamesh / Atrahasis','Sargon and Moses birth motifs','Amenemope and Proverbs','Hammurabi and biblical laws','Greco-Roman divine-hero parallels']},
- {title:'Church History & Councils',slug:'church-history',description:'Historical investigations of doctrinal disputes, councils, dissenters and claims about religious authority.',topics:['Nicaea and homoousios','Early Christological controversies','36 historical figures in source collection','Documented facts vs popular legends']},
- {title:'Resurrection Research',slug:'resurrection',description:'Review resurrection proof-texts, Paul’s early testimony, Gospel differences and arguments on both sides.',topics:['Paul and Gospel chronology','Tomb and appearance accounts','Psalm 16 and Hosea 6 interpretations','Tanakh resurrection passages']},
- {title:'God, Satan & Evil',slug:'god-satan-evil',description:'Examine agency, deception, suffering, punishment and parallel passages attributing actions to God or Satan.',topics:['1 Chronicles 21:1 vs 2 Samuel 24:1','Job and divine testing','God/Satan comparison claims','Limits of the analogy']},
- {title:'Genealogy Research',slug:'genealogy',description:'Compare Matthew and Luke, royal lines, omitted kings and disputed explanations for the genealogies.',topics:['Solomon vs Nathan','Jeconiah and Jeremiah 22:30','Shealtiel and Zerubbabel','The 3 × 14 structure','Mary’s genealogy claim']},
- {title:'Tanakh & Hebrew Context',slug:'tanakh',description:'Read proof-texts in their literary setting and attend to Hebrew wording, Septuagint readings and translation differences.',topics:['Almah and betulah','Hebrew vs Septuagint','Context and typology','Textual variants and manuscript evidence']},
- {title:'Gospel Historical Analysis',slug:'gospels',description:'Evaluate Gospel narratives and claims with attention to sources, chronology, historical setting and uncertainty.',topics:['Infancy narratives and census claims','Matthew’s quotation formulas','Narrative chronology','Evidence, inference and limitations']}
+  {
+    slug:'contradictions',
+    en:'Bible Contradictions',
+    te:'బైబిల్ వైరుధ్యాలు',
+    descEn:'Investigate differences in numbers, names, chronology, Gospel narratives, Judas, tomb accounts, resurrection and ascension.',
+    descTe:'సంఖ్యలు, పేర్లు, కాలక్రమం, సువార్త కథనాలు, యూదా, సమాధి వృత్తాంతాలు, పునరుత్థానం మరియు ఆరోహణలోని వ్యత్యాసాలను పరిశీలించండి.',
+    topicsEn:['50 documented contradiction entries','Matthew and Luke genealogies','Resurrection narratives comparison'],
+    topicsTe:['50 నమోదు చేసిన వైరుధ్యాలు','మత్తయి మరియు లూకా వంశావళులు','పునరుత్థాన కథనాల పోలిక']
+  },
+  {
+    slug:'prophecies',
+    en:'Messianic Prophecies',
+    te:'మెస్సీయ ప్రవచనాలు',
+    descEn:'Examine Old Testament passages applied to Jesus, original context, translation and New Testament interpretation.',
+    descTe:'యేసుకు అన్వయించే పాత నిబంధన వచనాలు, వాటి అసలు సందర్భం, అనువాదం మరియు కొత్త నిబంధన వ్యాఖ్యానాలను పరిశీలించండి.',
+    topicsEn:['Isaiah 7:14 — almah / parthenos','Hosea 11:1 and Matthew 2:15','Micah 5:2','Isaiah 53 — servant identity','Psalm 22 and Psalm 16','Zechariah 9:9','Daniel 9 chronology'],
+    topicsTe:['యెషయా 7:14 — అల్మా / పార్థెనోస్','హోషేయ 11:1 మరియు మత్తయి 2:15','మీకా 5:2','యెషయా 53 — సేవకుడు ఎవరు?','కీర్తన 22 మరియు 16','జెకర్యా 9:9','దానియేలు 9 కాలక్రమం']
+  },
+  {
+    slug:'messiah',
+    en:'Jesus & the Jewish Messiah',
+    te:'యేసు మరియు యూదుల మెస్సీయ',
+    descEn:'Compare messianic expectations and claims with Tanakh passages and historical context.',
+    descTe:'మెస్సీయ అంచనాలు, యేసు గురించి చేసిన వాదనలు, తనాఖ్ వచనాలు మరియు చారిత్రక సందర్భాన్ని పోల్చండి.',
+    topicsEn:['Messianic expectations','Second Coming claims in Tanakh','Fulfillment claims and counter-readings'],
+    topicsTe:['మెస్సీయ అంచనాలు','తనాఖ్‌లో రెండవ రాకడ వాదనలు','ప్రవచన నెరవేర్పు వాదనలు మరియు ప్రత్యామ్నాయ వ్యాఖ్యానాలు']
+  },
+  {
+    slug:'trinity',
+    en:'Trinity & Christology',
+    te:'త్రిత్వం మరియు క్రిస్టాలజీ',
+    descEn:'Explore Father–Son language, divine titles, agency, subordination and Trinitarian doctrine.',
+    descTe:'తండ్రి–కుమారుడు పదప్రయోగం, దైవ బిరుదులు, అధికార ప్రతినిధిత్వం, ఆధీనత మరియు త్రిత్వ సిద్ధాంతాన్ని పరిశీలించండి.',
+    topicsEn:['Sent by God passages','Mark 12:29–34 and the Shema','John’s “I am” statements','Council of Nicaea (325 CE)'],
+    topicsTe:['దేవుడు పంపినవాడు అనే వచనాలు','మార్కు 12:29–34 మరియు షెమా','యోహాను సువార్తలో “నేనే” ప్రకటనలు','నైసియా సభ (325 CE)']
+  },
+  {
+    slug:'law-paul',
+    en:'Law, Paul & Salvation',
+    te:'ధర్మశాస్త్రం, పౌలు మరియు రక్షణ',
+    descEn:'Compare Torah, Jesus, Paul, faith, works, circumcision and covenant interpretations.',
+    descTe:'తోరా, యేసు బోధనలు, పౌలు, విశ్వాసం, క్రియలు, సున్నతి మరియు నిబంధన వ్యాఖ్యానాలను పోల్చండి.',
+    topicsEn:['Faith and works','Matthew and Pauline letters','Torah continuity','Jesus, Paul and James'],
+    topicsTe:['విశ్వాసం మరియు క్రియలు','మత్తయి మరియు పౌలు లేఖలు','తోరా కొనసాగింపు','యేసు, పౌలు మరియు యాకోబు']
+  },
+  {
+    slug:'morality',
+    en:'Biblical Morality',
+    te:'బైబిల్ నైతికత',
+    descEn:'Examine ethical passages about violence, punishment, family, sex, women and religious intolerance.',
+    descTe:'హింస, శిక్షలు, కుటుంబం, లైంగికత, మహిళలు మరియు మత అసహనానికి సంబంధించిన నైతిక వచనాలను పరిశీలించండి.',
+    topicsEn:['Divine punishments','Women and gender roles','War and collective punishment','Sexual ethics'],
+    topicsTe:['దైవ శిక్షలు','మహిళలు మరియు లింగ పాత్రలు','యుద్ధం మరియు సమూహ శిక్ష','లైంగిక నైతికత']
+  },
+  {
+    slug:'slavery',
+    en:'Slavery & Human Rights',
+    te:'బానిసత్వం మరియు మానవ హక్కులు',
+    descEn:'Examine biblical laws and New Testament instructions about slavery and common counterarguments.',
+    descTe:'బానిసత్వం గురించి బైబిల్ చట్టాలు, కొత్త నిబంధన సూచనలు మరియు సాధారణ ప్రతివాదాలను పరిశీలించండి.',
+    topicsEn:['Exodus 21','Leviticus 25:44–46','Numbers 31:18','Ephesians 6:5; 1 Timothy 6:1','Indentured-servitude arguments'],
+    topicsTe:['నిర్గమకాండము 21','లేవీయకాండము 25:44–46','సంఖ్యాకాండము 31:18','ఎఫెసీయులకు 6:5; 1 తిమోతి 6:1','ఒప్పంద సేవ అనే ప్రతివాదం']
+  },
+  {
+    slug:'women',
+    en:'Women in the Bible',
+    te:'బైబిల్‌లో మహిళలు',
+    descEn:'Study laws, narratives and apostolic instructions concerning women in historical context.',
+    descTe:'మహిళలకు సంబంధించిన చట్టాలు, కథనాలు మరియు అపొస్తలుల సూచనలను చారిత్రక సందర్భంలో అధ్యయనం చేయండి.',
+    topicsEn:['Women’s legal status','1 Corinthians 14:34–35','Difficult narrative passages','Interpretive counterarguments'],
+    topicsTe:['మహిళల చట్టపరమైన స్థితి','1 కొరింథీయులకు 14:34–35','సంక్లిష్ట కథన వచనాలు','ప్రత్యామ్నాయ వ్యాఖ్యానాలు']
+  },
+  {
+    slug:'mythology',
+    en:'Ancient Mythology Comparisons',
+    te:'ప్రాచీన పురాణాల పోలికలు',
+    descEn:'Compare biblical narratives with Ancient Near Eastern, Egyptian and Greco-Roman traditions; similarity alone does not prove borrowing.',
+    descTe:'బైబిల్ కథనాలను ప్రాచీన సమీప తూర్పు, ఈజిప్టు, గ్రీకు–రోమన్ సంప్రదాయాలతో పోల్చండి. పోలిక ఒక్కటే అనుకరణకు రుజువు కాదు.',
+    topicsEn:['Genesis and Enuma Elish','Flood traditions: Gilgamesh / Atrahasis','Sargon and Moses birth motifs','Amenemope and Proverbs','Hammurabi and biblical laws','Greco-Roman divine-hero parallels'],
+    topicsTe:['ఆదికాండము మరియు ఎనుమా ఎలిష్','ప్రళయ కథలు: గిల్గమేష్ / అత్రహాసిస్','సార్గోన్ మరియు మోషే జనన కథాంశాలు','అమెనెమోపే మరియు సామెతలు','హమ్మురాబి మరియు బైబిల్ చట్టాలు','గ్రీకు–రోమన్ దైవ వీరుల పోలికలు']
+  },
+  {
+    slug:'church-history',
+    en:'Church History & Councils',
+    te:'చర్చి చరిత్ర మరియు సభలు',
+    descEn:'Investigate doctrinal disputes, councils, dissenters and religious authority claims.',
+    descTe:'సిద్ధాంత వివాదాలు, చర్చి సభలు, భిన్నాభిప్రాయులు మరియు మతాధికార వాదనలను పరిశీలించండి.',
+    topicsEn:['Nicaea and homoousios','Early Christological controversies','Historical figures in source collection','Facts versus popular legends'],
+    topicsTe:['నైసియా మరియు హోమూసియోస్','ప్రారంభ క్రిస్టాలజీ వివాదాలు','మూలాల్లోని చారిత్రక వ్యక్తులు','చారిత్రక వాస్తవాలు మరియు ప్రజాదరణ పొందిన కథలు']
+  },
+  {
+    slug:'resurrection',
+    en:'Resurrection Research',
+    te:'పునరుత్థాన పరిశోధన',
+    descEn:'Review resurrection proof-texts, Paul’s testimony, Gospel differences and arguments on both sides.',
+    descTe:'పునరుత్థానానికి ఉపయోగించే వచనాలు, పౌలు సాక్ష్యం, సువార్తల వ్యత్యాసాలు మరియు రెండు వైపుల వాదనలను పరిశీలించండి.',
+    topicsEn:['Paul and Gospel chronology','Tomb and appearance accounts','Psalm 16 and Hosea 6 interpretations','Tanakh resurrection passages'],
+    topicsTe:['పౌలు మరియు సువార్తల కాలక్రమం','సమాధి మరియు ప్రత్యక్షమైన కథనాలు','కీర్తన 16 మరియు హోషేయ 6 వ్యాఖ్యానాలు','తనాఖ్‌లో పునరుత్థాన వచనాలు']
+  },
+  {
+    slug:'god-satan-evil',
+    en:'God, Satan & Evil',
+    te:'దేవుడు, సాతాను మరియు చెడు',
+    descEn:'Examine agency, deception, suffering, punishment and parallel passages attributed to God or Satan.',
+    descTe:'కర్తృత్వం, మోసం, బాధ, శిక్షలు మరియు దేవుడు లేదా సాతానుకు ఆపాదించిన సమాంతర వచనాలను పరిశీలించండి.',
+    topicsEn:['1 Chronicles 21:1 vs 2 Samuel 24:1','Job and divine testing','God/Satan comparison claims','Limits of the analogy'],
+    topicsTe:['1 దినవృత్తాంతములు 21:1 vs 2 సమూయేలు 24:1','యోబు మరియు దైవ పరీక్ష','దేవుడు/సాతాను పోలిక వాదనలు','పోలికకు ఉన్న పరిమితులు']
+  },
+  {
+    slug:'genealogy',
+    en:'Genealogy Research',
+    te:'వంశావళి పరిశోధన',
+    descEn:'Compare Matthew and Luke, royal lines, omitted kings and explanations for the genealogies.',
+    descTe:'మత్తయి మరియు లూకా వంశావళులు, రాజ వంశాలు, తొలగించిన రాజులు మరియు వివరణలను పోల్చండి.',
+    topicsEn:['Solomon vs Nathan','Jeconiah and Jeremiah 22:30','Shealtiel and Zerubbabel','The 3 × 14 structure','Mary’s genealogy claim'],
+    topicsTe:['సొలొమోను vs నాతాను','యెకొన్యా మరియు యిర్మీయా 22:30','షయల్తీయేలు మరియు జెరుబ్బాబెలు','3 × 14 నిర్మాణం','మరియ వంశావళి వాదన']
+  },
+  {
+    slug:'tanakh',
+    en:'Tanakh & Hebrew Context',
+    te:'తనాఖ్ మరియు హెబ్రీ సందర్భం',
+    descEn:'Read proof-texts in context, considering Hebrew wording, Septuagint readings and translation differences.',
+    descTe:'హెబ్రీ పదాలు, సెప్టువజింట్ పాఠాలు మరియు అనువాద వ్యత్యాసాలను పరిగణించి వచనాలను సందర్భంలో చదవండి.',
+    topicsEn:['Almah and betulah','Hebrew vs Septuagint','Context and typology','Textual variants and manuscripts'],
+    topicsTe:['అల్మా మరియు బెతులా','హెబ్రీ పాఠం vs సెప్టువజింట్','సందర్భం మరియు టైపాలజీ','పాఠాంతరాలు మరియు ప్రతులు']
+  },
+  {
+    slug:'gospels',
+    en:'Gospel Historical Analysis',
+    te:'సువార్తల చారిత్రక విశ్లేషణ',
+    descEn:'Evaluate Gospel narratives with attention to sources, chronology, historical setting and uncertainty.',
+    descTe:'మూలాలు, కాలక్రమం, చారిత్రక నేపథ్యం మరియు అనిశ్చితిని దృష్టిలో ఉంచుకొని సువార్త కథనాలను విశ్లేషించండి.',
+    topicsEn:['Infancy narratives and census claims','Matthew’s quotation formulas','Narrative chronology','Evidence, inference and limitations'],
+    topicsTe:['శిశు కథనాలు మరియు జనగణన వాదనలు','మత్తయి ఉల్లేఖన పద్ధతులు','కథన కాలక్రమం','సాక్ష్యం, ఊహ మరియు పరిమితులు']
+  }
 ];
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<BaseLayout title="Research Library" description="Topic-organized Bible research, textual analysis, history, contradictions and comparative mythology.">
+
+<BaseLayout title="Research Library | Unbeliever" description="Bilingual English and Telugu Bible research archive.">
 <section class="hero wrap research-hero">
   <p class="eyebrow">UNBELIEVER · RESEARCH ARCHIVE</p>
-  <h1>Bible Research Library</h1>
-  <p class="hero-copy">Explore critical research by topic, scripture reference and historical question. Read arguments, examine context, and follow the sources.</p>
-  <div class="research-search"><label for="topic-search">Search topics</label><input id="topic-search" type="search" placeholder="Try Isaiah 53, slavery, Nicaea…" /><span id="result-count" aria-live="polite"></span></div>
+  <div class="title-row">
+    <h1 id="main-title">Bible Research Library</h1>
+    <button id="language-toggle" type="button" aria-pressed="false">తెలుగు</button>
+  </div>
+  <p class="hero-copy" id="intro">Explore critical research by topic, scripture reference and historical question. Read arguments, examine context, and follow the sources.</p>
+  <div class="research-search">
+    <label for="topic-search" id="search-label">Search topics and references</label>
+    <input id="topic-search" type="search" placeholder="Try Isaiah 53, slavery, Nicaea…" />
+    <span id="result-count" aria-live="polite"></span>
+  </div>
 </section>
+
 <section class="section wrap">
-  <div class="section-heading"><div><p class="eyebrow">TOPIC INDEX</p><h2>Explore the archive</h2></div><p>15 research categories</p></div>
+  <div class="section-heading">
+    <div><p class="eyebrow" id="index-eyebrow">TOPIC INDEX</p><h2 id="index-title">Explore the archive</h2></div>
+    <p id="category-count">15 research categories</p>
+  </div>
   <div class="research-grid" id="research-grid">
-  {groups.map((g,i)=><article class="research-card" data-search={(g.title+' '+g.description+' '+g.topics.join(' ')).toLowerCase()}>
-    <span class="research-number">{String(i+1).padStart(2,'0')}</span><h2><a href={`#${g.slug}`}>{g.title}</a></h2><p>{g.description}</p><ul>{g.topics.slice(0,4).map(t=><li>{t}</li>)}</ul><a class="text-link" href={`#${g.slug}`}>Explore topics ↓</a>
-  </article>)}
-  </div><p id="no-results" hidden>No matching research topics. Try another keyword.</p>
+    {groups.map((g,i)=><article class="research-card" id={g.slug} data-search={(g.en+' '+g.te+' '+g.descEn+' '+g.descTe+' '+g.topicsEn.join(' ')+' '+g.topicsTe.join(' ')).toLowerCase()}>
+      <span class="research-number">{String(i+1).padStart(2,'0')}</span>
+      <h2 class="card-title">{g.en}</h2>
+      <p class="card-description">{g.descEn}</p>
+      <ul class="topic-list">{g.topicsEn.map(t=><li><a class="topic-tag" href={`#${g.slug}`}>{t}</a></li>)}</ul>
+      <a class="text-link category-link" href={`#${g.slug}`}>Explore category ↓</a>
+    </article>)}
+  </div>
+  <p id="no-results" hidden>No matching categories. Try another keyword.</p>
 </section>
-<section class="section wrap research-detail-index">
- <div class="section-heading"><div><p class="eyebrow">RESEARCH PATHWAYS</p><h2>Topic summaries</h2></div></div>
-</section>
+
 <style>
-.research-hero{padding-top:clamp(3rem,8vw,6rem);padding-bottom:2rem}.research-search{display:grid;grid-template-columns:1fr;gap:.5rem;max-width:620px;margin-top:2rem}.research-search label{font-weight:700}.research-search input{width:100%;padding:1rem 1.1rem;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--surface,#fff);color:inherit;font:inherit}.research-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}.research-card,.research-detail{border:1px solid var(--border,#ddd);border-radius:18px;padding:1.4rem;background:var(--surface,transparent)}.research-number{font-size:.78rem;letter-spacing:.12em;opacity:.65}.research-card h2{font-size:1.35rem;margin:.55rem 0}.research-card h2 a{text-decoration:none}.research-card p,.research-detail p{line-height:1.7}.research-card ul,.research-detail ul{padding-left:1.2rem;line-height:1.8}.research-detail-index{display:grid;gap:1rem}.research-detail{scroll-margin-top:6rem}.research-detail h2{margin:.2rem 0}font-size:.9rem;opacity:.8;border-top:1px solid var(--border,#ddd);padding-top:1rem}.research-card[hidden]{display:none}@media(max-width:900px){.research-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.research-grid{grid-template-columns:1fr}.research-card,.research-detail{padding:1.1rem}}
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+#language-toggle{border:1px solid var(--border,#ccc);border-radius:999px;padding:.7rem 1.2rem;background:var(--surface,#fff);color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.research-hero{padding-top:clamp(3rem,8vw,6rem);padding-bottom:2rem}
+.research-search{display:grid;gap:.5rem;max-width:620px;margin-top:2rem}
+.research-search label{font-weight:700}
+.research-search input{width:100%;padding:1rem 1.1rem;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--surface,#fff);color:inherit;font:inherit}
+.research-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.research-card{border:1px solid var(--border,#ddd);border-radius:18px;padding:1.4rem;background:var(--surface,transparent);scroll-margin-top:6rem}
+.research-number{font-size:.78rem;letter-spacing:.12em;opacity:.65}
+.research-card h2{font-size:1.35rem;margin:.55rem 0}
+.research-card p{line-height:1.7}
+.research-card ul{padding-left:1.2rem;line-height:1.8}
+.topic-tag{color:inherit;text-decoration:underline;text-decoration-color:var(--border,#aaa);text-underline-offset:3px}
+.text-link{display:inline-block;margin-top:.6rem;font-weight:700}
+.research-card[hidden]{display:none}
+@media(max-width:900px){.research-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.research-grid{grid-template-columns:1fr}.research-card{padding:1.1rem}}
 </style>
+
 <script>
-const input=document.querySelector('#topic-search');const cards=[...document.querySelectorAll('.research-card')];const count=document.querySelector('#result-count');const empty=document.querySelector('#no-results');input?.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let n=0;cards.forEach(c=>{const show=c.dataset.search.includes(q);c.hidden=!show;n+=show?1:0});count.textContent=q? n+' categories found':'';empty.hidden=n!==0;});
+const toggle=document.querySelector('#language-toggle');
+const input=document.querySelector('#topic-search');
+const cards=[...document.querySelectorAll('.research-card')];
+const count=document.querySelector('#result-count');
+const empty=document.querySelector('#no-results');
+let language='en';
+
+function renderLanguage(){
+  const te=language==='te';
+  document.documentElement.lang=te?'te':'en';
+  toggle.textContent=te?'English':'తెలుగు';
+  toggle.setAttribute('aria-pressed',String(te));
+  document.querySelector('#main-title').textContent=te?'బైబిల్ పరిశోధనా గ్రంథాలయం':'Bible Research Library';
+  document.querySelector('#intro').textContent=te
+    ?'విషయాలు, బైబిల్ సూచనలు మరియు చారిత్రక ప్రశ్నల ఆధారంగా పరిశోధనను చూడండి. వాదనలు, సందర్భం మరియు మూలాలను పరిశీలించండి.'
+    :'Explore critical research by topic, scripture reference and historical question. Read arguments, examine context, and follow the sources.';
+  document.querySelector('#search-label').textContent=te?'విషయాలు మరియు సూచనలను వెతకండి':'Search topics and references';
+  input.placeholder=te?'యెషయా 53, బానిసత్వం, నైసియా…':'Try Isaiah 53, slavery, Nicaea…';
+  document.querySelector('#index-eyebrow').textContent=te?'విషయ సూచిక':'TOPIC INDEX';
+  document.querySelector('#index-title').textContent=te?'పరిశోధనను అన్వేషించండి':'Explore the archive';
+  document.querySelector('#category-count').textContent=te?'15 పరిశోధనా విభాగాలు':'15 research categories';
+  cards.forEach((card,i)=>{
+    const g=groups[i];
+    card.querySelector('.card-title').textContent=te?g.te:g.en;
+    card.querySelector('.card-description').textContent=te?g.descTe:g.descEn;
+    const ul=card.querySelector('.topic-list');
+    ul.innerHTML='';
+    (te?g.topicsTe:g.topicsEn).forEach(topic=>{
+      const li=document.createElement('li');
+      const a=document.createElement('a');
+      a.className='topic-tag';a.href='#'+g.slug;a.textContent=topic;
+      li.appendChild(a);ul.appendChild(li);
+    });
+    card.querySelector('.category-link').textContent=te?'విభాగాన్ని చూడండి ↓':'Explore category ↓';
+  });
+  filterCards();
+}
+function filterCards(){
+  const q=input.value.trim().toLowerCase();
+  let n=0;
+  cards.forEach(card=>{
+    const show=card.dataset.search.includes(q);
+    card.hidden=!show;n+=show?1:0;
+  });
+  count.textContent=q?(language==='te'?`${n} విభాగాలు కనిపించాయి`:`${n} categories found`):'';
+  empty.hidden=n!==0;
+  empty.textContent=language==='te'?'సరిపోలిన విభాగాలు లేవు. మరో పదంతో వెతకండి.':'No matching categories. Try another keyword.';
+}
+toggle.addEventListener('click',()=>{language=language==='en'?'te':'en';renderLanguage();});
+input.addEventListener('input',filterCards);
+renderLanguage();
 </script>
 </BaseLayout>
